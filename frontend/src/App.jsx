@@ -454,7 +454,7 @@ export default function App() {
       setAiMessages(prev => [...prev, { sender: 'ai', text: `Thank you ${aiUser.name}! How can I help you today? Ask about any KTM bike or part.` }]);
       return;
     }
-    const res = await axios.post(`${API}/ai/advisor`, { userName: aiUser.name, bikeModel: savedGarageBike || selectedBike, question: text });
+    const res = await axios.post(`${API}/ai/advisor`, { userName: aiUser.name, bikeModel: savedGarageBike || selectedBike, question: text , mobile: chatMobile || user?.mobile || '', phone: chatMobile || user?.mobile || ''});
     setAiMessages(prev => [...prev, { sender: 'ai', text: res.data.reply }]);
   };
   const suggestions = search.trim()
@@ -1621,9 +1621,9 @@ export default function App() {
             <ul className="space-y-2 text-gray-400">
               <li><button onClick={() => setActivePolicy({ title: 'Pan-India Express Shipping Policy', body: 'All in-stock KTM PowerParts are dispatched within 24 hours from our Bengaluru fulfillment hub via insured air courier (2–4 business days).' })} className="cursor-pointer hover:text-orange-500 transition">Shipping &amp; Delivery Policy</button></li>
               <li><button onClick={() => setActivePolicy({ title: '7-Day Easy Replacement & Return Policy', body: 'Unused parts in original sealed KTM PowerParts packaging are eligible for a hassle-free 7-day replacement or full refund.' })} className="cursor-pointer hover:text-orange-500 transition">7-Day Returns &amp; Replacements</button></li>
-              <li><button onClick={() => setActivePolicy({ title: '100% Direct Bolt-On Fitment Guarantee', body: 'Every SKU on KTM Pitshop.in is verified against official KTM chassis specifications.' })} className="cursor-pointer hover:text-orange-500 transition">OEM Fitment Guarantee</button></li>
+              <li><button onClick={() => setActivePolicy({ title: '100% Direct Bolt-On Fitment Guarantee', body: 'Every SKU on KTM Pitshop is verified against official KTM chassis specifications.' })} className="cursor-pointer hover:text-orange-500 transition">OEM Fitment Guarantee</button></li>
               <li><button onClick={() => setActivePolicy({ title: 'Privacy & Data Security Policy', body: 'Your account credentials, mobile number, and shipping details are encrypted and used strictly for order fulfillment.' })} className="cursor-pointer hover:text-orange-500 transition">Privacy Policy</button></li>
-              <li><button onClick={() => setActivePolicy({ title: 'Terms & Conditions of Use', body: 'All prices displayed on KTM Pitshop.in are inclusive of applicable Indian GST.' })} className="cursor-pointer hover:text-orange-500 transition">Terms &amp; Conditions</button></li>
+              <li><button onClick={() => setActivePolicy({ title: 'Terms & Conditions of Use', body: 'All prices displayed on KTM Pitshop are inclusive of applicable Indian GST.' })} className="cursor-pointer hover:text-orange-500 transition">Terms &amp; Conditions</button></li>
             </ul>
           </div>
 
@@ -1644,7 +1644,7 @@ export default function App() {
 
         <div className="bg-black py-4 px-4 md:px-6 border-t border-zinc-900 text-[11px] text-gray-500">
           <div className="max-w-7xl mx-auto text-center space-y-1">
-            <p>© {new Date().getFullYear()} <strong className="text-gray-300">KTM Pitshop.in</strong>. All Rights Reserved. • <span className="text-orange-500 font-black tracking-wider">READY TO RACE</span></p>
+            <p>© {new Date().getFullYear()} <strong className="text-gray-300">KTM Pitshop</strong>. All Rights Reserved. • <span className="text-orange-500 font-black tracking-wider">READY TO RACE</span></p>
           </div>
         </div>
       </footer>
