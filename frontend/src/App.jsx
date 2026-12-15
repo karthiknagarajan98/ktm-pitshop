@@ -543,7 +543,7 @@ export default function App() {
             <div className="absolute left-0 right-0 top-full mt-1 bg-white text-black border rounded-lg shadow-2xl z-50 overflow-hidden">
               {suggestions.map(item => (
                 <div key={item.id} onMouseDown={() => { openProductDetail(item); setShowSuggestions(false); }} className="flex items-center gap-3 px-3 py-2 hover:bg-orange-50 cursor-pointer border-b last:border-b-0">
-                  <img src={item.imageUrl} alt={item.name} className="w-10 h-10 object-cover rounded" />
+                  <img loading="lazy" decoding="async" src={item.imageUrl} alt={item.name} className="w-10 h-10 object-cover rounded" />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-bold truncate">{item.name}</p>
                     <p className="text-[11px] text-gray-500">Fits: KTM {item.compatibleBike}</p>
@@ -669,7 +669,7 @@ export default function App() {
                   <div key={bike} onClick={() => { setSelectedBike(bike); setSelectedCategory('ALL'); navigateTo('CATALOG'); }} className="bg-white border hover:border-orange-500 rounded-xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition group">
                     {samplePart && (
                       <div className="h-28 overflow-hidden bg-zinc-900">
-                        <img src={samplePart.imageUrl} alt={bike} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        <img loading="lazy" decoding="async" src={samplePart.imageUrl} alt={bike} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                       </div>
                     )}
                     <div className="p-3 text-center">
