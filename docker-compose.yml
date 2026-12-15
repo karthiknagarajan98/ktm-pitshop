@@ -1,6 +1,7 @@
 services:
   mysql:
     image: mysql:8.0
+    command: --innodb-buffer-pool-size=128M --max-connections=30 --performance-schema=OFF
     container_name: ktm-mysql
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
@@ -32,6 +33,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: rootpassword
       SPRING_DATA_REDIS_HOST: redis
       SPRING_DATA_REDIS_PORT: 6379
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:+UseSerialGC"
     depends_on:
       mysql:
         condition: service_healthy
@@ -42,7 +44,7 @@ services:
     build: ./frontend
     container_name: ktm-frontend
     ports:
-      - "5173:80"
+      - "80:80"
     depends_on:
       - backend
 

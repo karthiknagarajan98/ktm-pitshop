@@ -1,7 +1,8 @@
+const generateId = () => (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); });
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 
-const API = 'http://localhost:8080/api';
+const API = import.meta.env.VITE_API_URL || '/api';
 const BIKES = ['ALL', 'Duke 200', 'Duke 250', 'Duke 390', 'RC 200', 'RC 390', '250 Adventure', '390 Adventure', '890 Duke R'];
 const CATEGORIES = ['ALL', 'Exhaust', 'Suspension', 'Brakes', 'Protection', 'Ergonomics', 'Electronics', 'Drivetrain', 'Wheels', 'Maintenance', 'Touring'];
 
@@ -157,7 +158,7 @@ export default function App() {
   const [upiId, setUpiId] = useState('');
   const [processing, setProcessing] = useState(false);
   const [completedOrder, setCompletedOrder] = useState(null);
-  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
+  const [idempotencyKey, setIdempotencyKey] = useState(() => generateId());
 
   const [activePolicy, setActivePolicy] = useState(null);
   const [navVisible, setNavVisible] = useState(true);
@@ -391,7 +392,7 @@ export default function App() {
     if (!addressForm.city.trim()) return setFormError('Please enter your city or town.');
     if (!addressForm.state.trim()) return setFormError('Please enter your state.');
     if (addressForm.pincode.length !== 6) return setFormError('Please Enter a Valid 6-Digit Pincode.');
-    setIdempotencyKey(crypto.randomUUID());
+    setIdempotencyKey(generateId());
     navigateTo('PAYMENT');
   };
 
