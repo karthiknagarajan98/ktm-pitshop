@@ -475,7 +475,7 @@ export default function App() {
           <div className="leading-none">
             <div className="flex items-center gap-1">
               <span className="bg-orange-600 font-black px-2 py-0.5 rounded text-sm md:text-base tracking-wider">KTM</span>
-              <span className="font-black text-lg md:text-xl tracking-tight">PITSHOP<span className="text-orange-500 text-xs ml-0.5">.in</span></span>
+              <span className="font-black text-lg md:text-xl tracking-tight">PITSHOP<span className="text-orange-500 text-xs ml-0.5"></span></span>
             </div>
             <p className="text-[9px] text-gray-400 tracking-widest uppercase mt-0.5">Ready to Race Store</p>
           </div>
@@ -1600,7 +1600,7 @@ export default function App() {
           <div className="space-y-3">
             <div onClick={goHomeAndReset} className="cursor-pointer flex items-center gap-2.5">
               <img src="/ktm-logo.svg" alt="KTM Pitshop" className="w-8 h-8" />
-              <span className="font-black text-lg text-white">KTM PITSHOP<span className="text-orange-500 text-xs">.in</span></span>
+              <span className="font-black text-lg text-white">KTM PITSHOP<span className="text-orange-500 text-xs"></span></span>
             </div>
             <p className="text-gray-400 leading-relaxed">India&apos;s Dedicated Performance &amp; OEM PowerParts Destination for KTM Duke, RC, and Adventure Riders.</p>
             

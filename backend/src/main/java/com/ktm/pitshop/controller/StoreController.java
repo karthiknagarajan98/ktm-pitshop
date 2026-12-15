@@ -223,7 +223,15 @@ public class StoreController {
                 .toList();
 
         if (matches.isEmpty()) {
-            return Map.of("reply", "Sorry " + userName + ", I couldn't find an exact match for \"" + rawQuery + "\". Try searching by part type like Exhaust, Brakes, Suspension, Crash Guard, Sprocket, or Service Kit.");
+            String noMatchReply = "Sorry " + userName + ", I couldn't find an exact match for \"" + rawQuery + "\". Try searching by part type like Exhaust, Brakes, Suspension, Crash Guard, Sprocket, or Service Kit.";
+            enquiryRepo.save(ChatEnquiry.builder()
+                    .userName(userName)
+                    .mobile(mobile)
+                    .bikeModel(bike.isBlank() || "ALL".equals(bike) ? "All KTM Models" : "KTM " + bike)
+                    .question(rawQuery)
+                    .reply(noMatchReply)
+                    .build());
+            return Map.of("reply", noMatchReply);
         }
 
         String list = matches.stream()
