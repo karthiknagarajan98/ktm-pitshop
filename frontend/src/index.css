@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+button, a, select, input[type="radio"], input[type="checkbox"], [role="button"], .cursor-pointer {
+  cursor: pointer !important;
+}
+
+button, a, select, input[type="radio"], input[type="checkbox"], [role="button"], .cursor-pointer {
+  cursor: pointer !important;
+}
