@@ -452,10 +452,25 @@ export default function App() {
       setAiUser(prev => ({ ...prev, mobile: text }));
       setAiStep('READY');
       setAiMessages(prev => [...prev, { sender: 'ai', text: `Thank you ${aiUser.name}! How can I help you today? Ask about any KTM bike or part.` }]);
+      axios.post(`${API}/ai/advisor`, {
+        userName: aiUser.name || 'Rider',
+        mobile: text,
+        bikeModel: savedGarageBike || selectedBike || 'ALL',
+        question: 'New Rider Enquiry Registered'
+      }).catch(() => {});
       return;
     }
-    const res = await axios.post(`${API}/ai/advisor`, { userName: aiUser.name, bikeModel: savedGarageBike || selectedBike, question: text , mobile: chatMobile || user?.mobile || '', phone: chatMobile || user?.mobile || ''});
-    setAiMessages(prev => [...prev, { sender: 'ai', text: res.data.reply }]);
+    try {
+      const res = await axios.post(`${API}/ai/advisor`, {
+        userName: aiUser.name || user?.name || 'Rider',
+        mobile: aiUser.mobile || user?.mobile || 'N/A',
+        bikeModel: savedGarageBike || selectedBike || 'ALL',
+        question: text
+      });
+      setAiMessages(prev => [...prev, { sender: 'ai', text: res.data.reply }]);
+    } catch (err) {
+      setAiMessages(prev => [...prev, { sender: 'ai', text: 'Sorry, I could not reach the KTM Pitshop server right now. Please try again in a moment!' }]);
+    }
   };
   const suggestions = search.trim()
     ? products.filter(p => p.name.toLowerCase().includes(search.toLowerCase()) || p.compatibleBike.toLowerCase().includes(search.toLowerCase())).slice(0, 6)
