@@ -1,4 +1,4 @@
-# KTM Pitshop (`ktmpitshop.in`) — Full-Stack Motorcycle PowerParts E-Commerce Platform
+# KTM Pitshop (`ktmpitshop`) — Full-Stack Motorcycle PowerParts E-Commerce Platform
 
 An Amazon-inspired, production-grade KTM PowerParts & performance upgrades e-commerce platform built with **Java 21, Spring Boot 3.4, MySQL 8, Redis 7, React 18, Tailwind CSS, Docker, and GitHub Actions**.
 
